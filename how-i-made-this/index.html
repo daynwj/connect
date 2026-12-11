@@ -2,80 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How I made Connect with Claude · Dayn Johnson</title>
-<meta name="description" content="How Dayn Johnson built Connect, his digital business card, in conversation with Claude.">
-<!-- Created: 2026-12-11 · Written for: Opus 5.5 · Replaces: none (first version)
-     Build story for the Connect card. No analytics, no outside requests. -->
-<meta name="theme-color" content="#E6E8EB">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<style>
-:root{--silver:#E6E8EB;--blue:#0033A0;--red:#D40000;--ink:#111722;--mute:#4d5562}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--silver);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 32px) 22px calc(env(safe-area-inset-bottom) + 48px)}
-a{color:var(--blue);font-weight:600;text-underline-offset:3px}
-.back{font-size:15px}
-h1{color:var(--blue);font-size:32px;line-height:1.15;margin:18px 0 10px;letter-spacing:-.01em}
-.lede{font-size:19px;margin:0 0 28px}
-h2{color:var(--blue);font-size:22px;line-height:1.25;margin:40px 0 8px}
-p{margin:0 0 14px}
-figure{margin:22px auto 26px;max-width:300px}
-figure img{width:100%;height:auto;display:block;border-radius:22px;border:6px solid #fff;box-shadow:0 10px 28px rgba(0,20,60,.16)}
-figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:10px}
-ol{padding-left:22px;margin:0 0 14px} li{margin-bottom:8px}
-.box{background:#fff;border-left:5px solid var(--red);border-radius:10px;padding:14px 16px;margin:18px 0}
-.cta{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:650;margin-top:30px}
-.sig{color:var(--mute);font-size:15px;margin-top:28px}
-a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-</style>
+<!-- Created: 2026-12-11 · Written for: Opus 5.5 · Replaces: earlier 2026-12-11 version (the story now lives on the AI site) -->
+<title>How I made Connect with Claude</title>
+<meta http-equiv="refresh" content="0; url=https://daynwj.github.io/ai/connect/">
+<link rel="canonical" href="https://daynwj.github.io/ai/connect/">
 </head>
-<body>
-<main>
-<a class="back" href="../">‹ Back to my card</a>
-<h1>How I made Connect with Claude</h1>
-<p class="lede">Connect is my digital business card. You scan a QR code on my phone, you get my card, and you can save me to your contacts. I built it in conversation with Claude. I described what I wanted, reacted to what came back, and tested it on my iPhone. I didn't write the code by hand.</p>
-
-<h2>Why it exists</h2>
-<p>Two frustrations. First, LinkedIn's own QR code. It exists, but every time I needed it I was digging through menus while the other person stood there waiting. Second, the digital business card apps, free and paid. None of them were built around me, and nearly all of them came with advertising built in (on my card, in front of the people I was trying to meet).</p>
-<p>So I built my own. It does exactly what I want and nothing I don't, and it doubles as a small example of what I can build.</p>
-
-<h2>What I left off</h2>
-<p>The first version had my phone number and email on it. I took them off. A card like this gets scanned by people I've known for thirty seconds, and the contact file lives in their phone forever (along with whatever that phone syncs to). So the card carries my name, my photo, one line about what I do, and links:</p>
-<ol>
-<li><strong>Connect on LinkedIn</strong> is the front door.</li>
-<li><strong>Save my contact</strong> downloads a contact card with my name, photo and links. No phone, no email.</li>
-<li><strong>Message me on Signal</strong> is there for anyone who'd rather just send a message.</li>
-</ol>
-<p>The page has no analytics and makes no outside requests. Even the QR code is drawn right in the page.</p>
-<figure><img src="card.jpg" width="390" height="844" alt="The Connect card: photo, name, tagline with a See how I work with AI link, and buttons for LinkedIn, contact card notes, Save my contact and Signal"><figcaption>What you see after you scan.</figcaption></figure>
-
-<h2>Two ways in</h2>
-<p>When I open Connect from my home screen, it leads with the QR code so someone can scan it across the table. When you open it from a scan or a link, it leads with the card. Same page, and it just checks how it was opened.</p>
-<figure><img src="qr.jpg" width="390" height="844" alt="The QR view, with Scan to connect with Dayn Johnson"><figcaption>What I hold up.</figcaption></figure>
-
-<h2>"How we met," in your own words</h2>
-<p>The newest piece. Six months after a conference, nobody remembers where they got a contact. So there's a dropdown called <strong>Customize contact card notes</strong>. Type how we met ("Met at Pulse 2026," "Met at PES after school"), tap Save my contact, and that line goes into the notes of my contact card with the month and year added. Later you can search your contacts for "Pulse" and find me.</p>
-<p>What you type stays on YOUR phone. The page builds the contact card right there in the browser. Nothing gets sent to me or stored anywhere, and if you skip the box, you get the plain card.</p>
-<figure><img src="notes.jpg" width="390" height="844" alt="The Customize contact card notes dropdown open, with Met at Pulse 2026 typed and a preview of the notes"><figcaption>The preview shows exactly what lands in your contacts.</figcaption></figure>
-
-<h2>How the building actually went</h2>
-<p>Every change followed the same loop:</p>
-<ol>
-<li><strong>I describe it out loud.</strong> The "how we met" idea started as a rambling message about tagging contacts from Pulse versus a kid's birthday party.</li>
-<li><strong>Claude asks questions before building.</strong> Where should the box live? Free text or presets? Should the date be automatic? (Free text, no presets, automatic date.)</li>
-<li><strong>Claude builds it and shows me a phone-size screenshot.</strong></li>
-<li><strong>I react.</strong> My first reaction this time was "that's making it a little crowded." So "See how I work with AI" went from a button to a link after my tagline, and the dropdown label got shorter.</li>
-<li><strong>It goes up for review, then live.</strong> Claude puts the change in a pull request on GitHub, and I say when it ships.</li>
-<li><strong>I test it on my own phone.</strong></li>
-</ol>
-<div class="box">The part I'd point other people to: Claude asked the questions up front, and once flagged that it couldn't confirm something (whether iPhone Contacts search reads the notes field) instead of guessing. That changed how I tested it.</div>
-
-<h2>Under the hood</h2>
-<p>One HTML file, a contact file (.vcf), a headshot and some icons, hosted for free on GitHub Pages. There's also a presenter kit with the QR code and slide images, so the same card shows up in my decks, webinars and podcast show notes.</p>
-
-<a class="cta" href="../">Back to my card</a>
-<p class="sig">Want one like it? Connect with me on LinkedIn and ask – I'm happy to walk you through it. - Dayn</p>
-</main>
-</body>
+<body><p>This story moved to <a href="https://daynwj.github.io/ai/connect/">daynwj.github.io/ai/connect</a>.</p></body>
 </html>
