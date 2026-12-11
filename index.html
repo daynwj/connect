@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dayn Johnson</title>
 <meta name="description" content="Dayn Johnson. Giving customer success teams time back through programs and AI.">
-<!-- Created: 2026-12-10 · Written for: Opus 5.5 · Replaces: none (first version)
+<!-- Created: 2026-12-11 · Written for: Opus 5.5 · Replaces: 2026-12-10 version
+     Adds "how you met me": the visitor's words plus month and year go into the contact's notes.
      Networking card. One page, no analytics, no outside requests. -->
 <meta name="theme-color" content="#E6E8EB">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,12 +32,21 @@ h1{margin:0;font-size:34px;line-height:1.1;color:var(--blue);letter-spacing:-.01
 .primary{background:var(--red);color:#fff}
 .outline{border:2px solid var(--blue);color:var(--blue);background:#fff}
 .save{background:var(--blue);color:#fff}
+.line a.inline{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .hint{margin:12px 0 0;font-size:14px;color:var(--mute)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .qr{width:min(320px,82vw);background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 28px rgba(0,20,60,.14)}
 .qr svg{display:block;width:100%;height:auto}
 .scanLabel{margin:0;font-size:15px;color:var(--mute);text-align:center}
 .toggle{background:none;border:0;color:var(--blue);font:600 16px/1 inherit;text-decoration:underline;min-height:44px;padding:0 8px;cursor:pointer}
+details.met{text-align:left;background:#fff;border:2px solid var(--blue);border-radius:12px;padding:0 14px}
+details.met summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--blue);font-weight:650;font-size:15px;list-style:none}
+details.met summary::-webkit-details-marker{display:none}
+details.met summary::after{content:"\25BE";margin-left:auto}
+details.met[open] summary::after{content:"\25B4"}
+details.met label{display:block;font-size:14px;color:var(--mute);margin:2px 0 6px}
+details.met textarea{width:100%;font:inherit;font-size:17px;border:1.5px solid var(--edge);border-radius:8px;padding:10px;resize:vertical;min-height:64px}
+details.met .preview{font-size:14px;color:var(--mute);margin:8px 0 14px;white-space:pre-line}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -50,14 +60,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
   <section class="card" id="cardView">
     <img class="photo" src="dayn.jpg" width="168" height="168" alt="Dayn Johnson">
     <h1>Dayn Johnson</h1>
-    <p class="line">Giving customer success teams time back through programs and AI.</p>
+    <p class="line">Giving customer success teams time back through programs and AI. <a class="inline" href="https://daynwj.github.io/ai/">See how I work with AI.</a></p>
     <nav class="links" aria-label="Links">
       <a class="primary" href="https://www.linkedin.com/in/daynjohnson/">Connect on LinkedIn</a>
+      <details class="met" id="met">
+        <summary>Customize contact card notes</summary>
+        <label for="metText">Type how we met, then tap Save my contact.</label>
+        <textarea id="metText" maxlength="80" rows="2" autocomplete="off">Met at </textarea>
+        <p class="preview" id="metPreview" aria-live="polite"></p>
+      </details>
       <a class="save" href="dayn-johnson.vcf" download="Dayn Johnson.vcf" type="text/vcard">Save my contact</a>
-      <a class="outline" href="https://daynwj.github.io/ai/">See how I work with AI</a>
       <a class="outline" href="https://signal.me/#eu/qwLLWLwpa9DG6rYn9adf1jIza9hNx0Q_cG4OdZwyxlAla1Tc3QpOC5BNyf-EHPjy">Message me on Signal</a>
     </nav>
-    <p class="hint">Save my contact adds my name, photo and links to your iPhone or Android contacts.</p>
+    <p class="hint">Save my contact adds my name, photo and links to your iPhone or Android contacts. What you type about how we met stays on your phone. This page doesn't store or send it.</p>
   </section>
 
   <button class="toggle" id="toggle" type="button">Show QR code</button>
@@ -71,6 +86,33 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
   function show(q){qr.hidden=!q;card.hidden=q;t.textContent=q?"Show my card":"Show QR code"}
   t.addEventListener("click",()=>show(card.hidden===false));
   show(app);
+}
+{
+  // "How you met me." With nothing typed, Save my contact downloads the fixed file as before.
+  // With something typed, it builds a copy of that file in the browser with the visitor's words and
+  // this month added to the notes. Nothing gets sent anywhere, and it still works if the script fails.
+  const TAGLINE="Giving customer success teams time back through programs and AI.";
+  const STARTER="Met at";
+  const box=document.getElementById("metText"),preview=document.getElementById("metPreview");
+  const save=document.querySelector("a.save");
+  const monthYear=new Date().toLocaleDateString("en-US",{month:"short",year:"numeric"}); // e.g. "Dec 2026"
+  // Treat the untouched "Met at" starter text as empty.
+  function metLine(){const v=box.value.trim().replace(/\s+/g," ");return v===""||v===STARTER?"":v+" · "+monthYear}
+  function update(){const m=metLine();preview.textContent=m?"Your notes will say:\n"+TAGLINE+"\n"+m:""}
+  // vCard text rules: backslashes, commas and semicolons get a backslash; a line break is written as \n.
+  const esc=t=>t.replace(/\\/g,"\\\\").replace(/,/g,"\\,").replace(/;/g,"\\;");
+  box.addEventListener("input",update);
+  save.addEventListener("click",async e=>{
+    const m=metLine(); if(!m) return; // nothing typed: let the normal link do its job
+    e.preventDefault();
+    try{
+      const vcf=await (await fetch(save.getAttribute("href"),{cache:"no-store"})).text();
+      const out=vcf.replace(/^NOTE:.*$/m,"NOTE:"+esc(TAGLINE)+"\\n"+esc(m));
+      const url=URL.createObjectURL(new Blob([out],{type:"text/vcard"}));
+      const a=document.createElement("a");a.href=url;a.download="Dayn Johnson.vcf";document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+    }catch(err){location.href=save.getAttribute("href")} // fall back to the plain contact card
+  });
 }
 </script>
 </body>
