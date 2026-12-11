@@ -32,6 +32,7 @@ h1{margin:0;font-size:34px;line-height:1.1;color:var(--blue);letter-spacing:-.01
 .primary{background:var(--red);color:#fff}
 .outline{border:2px solid var(--blue);color:var(--blue);background:#fff}
 .save{background:var(--blue);color:#fff}
+.line a.inline{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .hint{margin:12px 0 0;font-size:14px;color:var(--mute)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .qr{width:min(320px,82vw);background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 28px rgba(0,20,60,.14)}
@@ -59,17 +60,16 @@ details.met .preview{font-size:14px;color:var(--mute);margin:8px 0 14px;white-sp
   <section class="card" id="cardView">
     <img class="photo" src="dayn.jpg" width="168" height="168" alt="Dayn Johnson">
     <h1>Dayn Johnson</h1>
-    <p class="line">Giving customer success teams time back through programs and AI.</p>
+    <p class="line">Giving customer success teams time back through programs and AI. <a class="inline" href="https://daynwj.github.io/ai/">See how I work with AI.</a></p>
     <nav class="links" aria-label="Links">
       <a class="primary" href="https://www.linkedin.com/in/daynjohnson/">Connect on LinkedIn</a>
       <details class="met" id="met">
-        <summary>Customize contact card notes with how you met me</summary>
+        <summary>Customize contact card notes</summary>
         <label for="metText">Type how we met, then tap Save my contact.</label>
         <textarea id="metText" maxlength="80" rows="2" autocomplete="off">Met at </textarea>
         <p class="preview" id="metPreview" aria-live="polite"></p>
       </details>
       <a class="save" href="dayn-johnson.vcf" download="Dayn Johnson.vcf" type="text/vcard">Save my contact</a>
-      <a class="outline" href="https://daynwj.github.io/ai/">See how I work with AI</a>
       <a class="outline" href="https://signal.me/#eu/qwLLWLwpa9DG6rYn9adf1jIza9hNx0Q_cG4OdZwyxlAla1Tc3QpOC5BNyf-EHPjy">Message me on Signal</a>
     </nav>
     <p class="hint">Save my contact adds my name, photo and links to your iPhone or Android contacts. What you type about how we met stays on your phone. This page doesn't store or send it.</p>
