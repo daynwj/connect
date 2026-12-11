@@ -1,12 +1,13 @@
 # Connect
 
-Created: 2026-12-10 · Written for: Opus 5.5 · Replaces: none (first version)
+Created: 2026-12-11 · Written for: Opus 5.5 · Replaces: 2026-12-10 version
 
 Dayn Johnson's networking card, served at https://daynwj.github.io/connect/ by GitHub Pages.
 
 - Opened from a scan or a link, it shows the card: photo, one line, and Connect on LinkedIn, Save my contact, See how I work with AI, and Message me on Signal.
 - Opened from the home-screen icon (start URL `?app=1`), it leads with a QR code that opens this same page, so someone can scan it from his phone.
 - "Save my contact" downloads `dayn-johnson.vcf`: name, photo, the card line, and links to LinkedIn, the AI page and Signal. No phone number or email, on purpose.
+- Above it, a dropdown ("Customize contact card notes with how you met me") gives the visitor a free-text box starting with "Met at". If they type something, Save my contact builds a copy of the .vcf in their browser, with their words and the month and year added to the notes (for example "Met at Pulse 2026 · Dec 2026"). Nothing typed means the plain file downloads as before. The text never leaves their phone.
 - One page, no analytics, no outside requests. The QR code is drawn inline and points only to this page.
 
 Files: `index.html`, `manifest.webmanifest`, `dayn.jpg` (headshot), `dayn-johnson.vcf` (contact card), icons (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon-32.png`).
