@@ -14,7 +14,7 @@ Files: `index.html`, `manifest.webmanifest`, `dayn.jpg` (headshot), `dayn-johnso
 
 ## How I made this
 
-`how-i-made-this/` is the build story, with screenshots, linked from a small footer line on the card.
+The build story lives on the AI site at https://daynwj.github.io/ai/connect/, linked from a small footer line on the card. `how-i-made-this/` only forwards there, for anyone holding the old link.
 
 ## Presenter kit
 
