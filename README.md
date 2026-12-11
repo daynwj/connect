@@ -12,6 +12,10 @@ Dayn Johnson's networking card, served at https://daynwj.github.io/connect/ by G
 
 Files: `index.html`, `manifest.webmanifest`, `dayn.jpg` (headshot), `dayn-johnson.vcf` (contact card), icons (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon-32.png`).
 
+## How I made this
+
+`how-i-made-this/` is the build story, with screenshots, linked from a small footer line on the card.
+
 ## Presenter kit
 
 `kit/` holds the QR code (PNG dark, PNG white, SVG), 16:9 and square "Connect with me" images in light and dark, and a text snippet for show notes. The page at /connect/kit/ isn't linked from the card and asks search engines not to index it.
