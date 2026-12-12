@@ -21,3 +21,7 @@ The build story lives on the AI site at https://daynwj.github.io/ai/connect/, li
 `kit/` holds the QR code (PNG dark, PNG white, SVG), 16:9 and square "Connect with me" images in light and dark, and a text snippet for show notes. The page at /connect/kit/ isn't linked from the card and asks search engines not to index it.
 
 If the Signal link is ever reset in Signal, update it in `index.html` and `dayn-johnson.vcf`.
+
+## The QR code
+
+Blue squares with the DJ monogram in the center, built at the highest error-correction level (H) so the logo can cover the middle and it still scans. Always dark on light: never invert it, since some phone cameras can't read light-on-dark codes. For dark slides, use `kit/qr-light.png`, which puts the code on a white card.
