@@ -1,6 +1,6 @@
 # Connect
 
-Created: 2026-12-11 · Written for: Opus 5.5 · Replaces: 2026-12-10 version
+Created: 2026-12-31 · Written for: Opus 5.6 · Replaces: 2026-12-11 version
 
 Dayn Johnson's networking card, served at https://daynwj.github.io/connect/ by GitHub Pages.
 
@@ -10,7 +10,11 @@ Dayn Johnson's networking card, served at https://daynwj.github.io/connect/ by G
 - Above it, a dropdown ("Customize contact card notes") gives the visitor a free-text box starting with "Met at". If they type something, Save my contact builds a copy of the .vcf in their browser, with their words and the month and year added to the notes (for example "Met at Pulse 2026 · Dec 2026"). Nothing typed means the plain file downloads as before. The text never leaves their phone.
 - One page, no analytics, no outside requests. The QR code is drawn inline and points only to this page.
 
-Files: `index.html`, `manifest.webmanifest`, `dayn.jpg` (headshot), `dayn-johnson.vcf` (contact card), icons (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon-32.png`).
+Files: `index.html`, `manifest.webmanifest`, `pattern.svg` (Built to Bend, copied from the ai repo), `dayn.jpg` (headshot), `dayn-johnson.vcf` (contact card), icons (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon-32.png`).
+
+## Design
+
+Same look as the AI site, since 2026-12-31: white page, square corners, Space Grotesk headings, and the Built to Bend pattern across the top. Red (#D40000) leads, blue (#0033A0) is structure, and apricot (#F2A65A) marks the human parts: the photo ring and the "how we met" box. Apricot is a fill, never text on white. The heading font is embedded in `index.html` (basic letters only, SIL Open Font License), so the page still makes no outside requests.
 
 ## How I made this
 
@@ -18,7 +22,7 @@ The build story lives on the AI site at https://daynwj.github.io/ai/connect/, li
 
 ## Presenter kit
 
-`kit/` holds the QR code (PNG dark, PNG white, SVG), 16:9 and square "Connect with me" images in light and dark, and a text snippet for show notes. The page at /connect/kit/ isn't linked from the card and asks search engines not to index it.
+`kit/` holds the QR code (PNG dark, PNG white, SVG), 16:9 and square "Connect with me" images in light and dark, and a text snippet for show notes. `kit/make_images.py` rebuilds the slide and square images. The page at /connect/kit/ isn't linked from the card and asks search engines not to index it.
 
 If the Signal link is ever reset in Signal, update it in `index.html` and `dayn-johnson.vcf`.
 
