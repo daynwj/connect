@@ -16,6 +16,10 @@ Files: `index.html`, `manifest.webmanifest`, `pattern.svg` (Built to Bend, copie
 
 Same look as the AI site, since 2026-12-31: white page, square corners, Space Grotesk headings, and the Built to Bend pattern across the top. Red (#D40000) leads, blue (#0033A0) is structure, and apricot (#F2A65A) marks the human parts: the photo ring and the "how we met" box. Apricot is a fill, never text on white. The heading font is embedded in `index.html` (basic letters only, SIL Open Font License), so the page still makes no outside requests.
 
+## Offline
+
+`sw.js` keeps a copy of the card on the phone, so the home-screen app opens and shows the QR code with no signal. It's set up only when the page opens from the home-screen icon (`?app=1`), so nothing gets stored on a visitor's phone. It tries the network first and falls back to the saved copy after 3 seconds, so updates still show up. The person scanning still needs a connection to load the card.
+
 ## How I made this
 
 The build story lives on the AI site at https://daynwj.github.io/ai/connect/, linked from a small footer line on the card. `how-i-made-this/` only forwards there, for anyone holding the old link.

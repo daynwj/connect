@@ -111,6 +111,8 @@ details.met .preview{font-size:14px;color:var(--body);margin:8px 0 0;padding-bot
   function show(q){qr.hidden=!q;card.hidden=q;t.textContent=q?"Show my card":"Show QR code"}
   t.addEventListener("click",()=>show(card.hidden===false));
   show(app);
+  // Home-screen app only: keep an offline copy so the QR code opens with no signal. Visitors get nothing stored.
+  if(app&&"serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 {
   // "How you met me." With nothing typed, Save my contact downloads the fixed file as before.
