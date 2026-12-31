@@ -18,7 +18,9 @@ Same look as the AI site, since 2026-12-31: white page, square corners, Space Gr
 
 ## Offline
 
-`sw.js` keeps a copy of the card on the phone, so the home-screen app opens and shows the QR code with no signal. It's set up only when the page opens from the home-screen icon (`?app=1`), so nothing gets stored on a visitor's phone. It tries the network first and falls back to the saved copy after 3 seconds, so updates still show up. The person scanning still needs a connection to load the card.
+`sw.js` keeps a copy of the card on the phone, so the home-screen app opens and shows the QR code with no signal. It's set up only when the page opens from the home-screen icon (`?app=1`), so nothing gets stored on a visitor's phone. It tries the network first and falls back to the saved copy after 3 seconds, so updates still show up. The person scanning the regular code still needs a connection to load the card.
+
+For when they have no signal either, the home-screen app has a "No signal? Use my offline code" button. That code holds the contact itself (name, card line, LinkedIn, Connect link), so it saves with no internet. It leaves out the photo, Signal and "how we met" notes to stay easy to scan. If any of those details change, rebuild the `qrOffline` drawing in `index.html`.
 
 ## How I made this
 
